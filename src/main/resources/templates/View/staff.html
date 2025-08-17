@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý nhân viên</title>
+  <link rel="stylesheet" href="/templates/Css/Saff.css">
+  <script src="/templates/Js/Staff.js"></script>
+</head>
+<body>
+<h1>Quản lý Nhân viên</h1>
+
+<div class="search">
+  <input type="text" id="searchInput" placeholder="Tìm kiếm nhân viên..." oninput="searchEmployees()">
+  <button onclick="searchEmployees()">Tìm kiếm</button>
+</div>
+<div class="action-buttons">
+  <button id="btnAddNew">Thêm</button>
+  <button class="btn-export" onclick="exportToExcel()">Xuất Excel</button>
+  <button class="btn-back" onclick="goBack()">Quay lại</button>
+</div>
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Họ tên</th>
+    <th>Địa chỉ</th>
+    <th>Ngày sinh</th>
+    <th>Email</th>
+    <th>Giới tính</th>
+    <th>Ngày làm</th>
+    <th>Điện thoại</th>
+    <th>Phòng ban</th>
+    <th>Tài khoản</th>
+    <th>Hành động</th>
+  </tr>
+  </thead>
+  <tbody id="tableBody">
+  </tbody>
+</table>
+<form id="employeeForm" style="display: none;" class="employee-form">
+  <h3>Thêm/Sửa nhân viên</h3>
+  <input type="hidden" id="employeeId">
+  
+  <div class="form-group">
+    <label for="fullName">Họ tên <span class="required">*</span></label>
+    <input type="text" id="fullName" placeholder="Nhập họ tên đầy đủ" required>
+  </div>
+  
+  <div class="form-group">
+    <label for="email">Email <span class="required">*</span></label>
+    <input type="email" id="email" placeholder="example@email.com" required>
+  </div>
+  
+  <div class="form-row">
+    <div class="form-group">
+      <label for="gender">Giới tính</label>
+      <select id="gender">
+        <option value="Nam">Nam</option>
+        <option value="Nữ">Nữ</option>
+      </select>
+    </div>
+    
+    <div class="form-group">
+      <label for="dob">Ngày sinh</label>
+      <input type="date" id="dob">
+    </div>
+  </div>
+  
+  <div class="form-group">
+    <label for="phone">Số điện thoại</label>
+    <input type="tel" id="phone" placeholder="0987654321" pattern="[0-9]{10,11}">
+    <small>Nhập 10-11 chữ số</small>
+  </div>
+  
+  <div class="form-group">
+    <label for="address">Địa chỉ</label>
+    <textarea id="address" placeholder="Nhập địa chỉ đầy đủ"></textarea>
+  </div>
+  
+  <div class="form-group">
+    <label for="hireDate">Ngày làm việc</label>
+    <input type="date" id="hireDate">
+  </div>
+  
+  <div class="form-row">
+    <div class="form-group">
+      <label for="departmentId">ID Phòng ban</label>
+      <input type="number" id="departmentId" placeholder="1, 2, 3...">
+    </div>
+    
+    <div class="form-group">
+      <label for="userId">ID Tài khoản</label>
+      <input type="number" id="userId" placeholder="1, 2, 3...">
+    </div>
+  </div>
+  
+  <div class="form-buttons">
+    <button type="submit" class="btn-save">💾 Lưu</button>
+    <button type="button" id="btnCancel" class="btn-cancel">❌ Hủy</button>
+  </div>
+</form>
+</body>
+</html>
